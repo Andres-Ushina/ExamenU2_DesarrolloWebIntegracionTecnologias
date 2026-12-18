@@ -1,0 +1,5 @@
+@model appPrimeVideo.Models.Catalogo.ReportesViewModel
+@{ ViewData["Title"] = "Reportes"; }
+<p class="eyebrow">PANEL DE ADMINISTRACIÓN</p><h1>Reportes del catálogo</h1><p class="text-secondary">Estadísticas calculadas en PostgreSQL mediante Entity Framework Core y LINQ.</p>
+<div class="row g-4"><section class="col-lg-6"><div class="report-panel"><h2>Distribución por tipo</h2><table class="table"><thead><tr><th>Tipo de contenido</th><th class="text-end">Cantidad</th></tr></thead><tbody>@foreach (var row in Model.Distribucion) { <tr><td>@(row.Tipo == "MOVIE" ? "Películas" : row.Tipo == "TV_SHOW" ? "Series" : "Otros")</td><td class="text-end">@row.Cantidad</td></tr> }</tbody></table></div></section>
+<section class="col-lg-6"><div class="report-panel"><h2>Los cinco años con más estrenos</h2><table class="table"><thead><tr><th>Año</th><th class="text-end">Cantidad</th></tr></thead><tbody>@foreach (var row in Model.Anios) { <tr><td>@row.Anio</td><td class="text-end">@row.Cantidad</td></tr> }</tbody></table></div></section></div>

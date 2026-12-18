@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.git/
+.tools/
+node_modules/
+PrimeVideoApp.zip
+template_media/
+Informe_Tecnico_PrimeVideo.docx
+Informe_Tecnico_PrimeVideo.pdf
+appsettings.Local.json

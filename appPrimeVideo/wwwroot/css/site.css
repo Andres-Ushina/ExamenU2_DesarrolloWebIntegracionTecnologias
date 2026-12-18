@@ -1,0 +1,51 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+.navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
+  outline: 2px solid #212529;
+  outline-offset: 2px;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+html { font-size: 16px; }
+body { background: #f4f7fb; color: #172033; }
+.navbar { background: #fff; }
+.hero-panel { background: linear-gradient(120deg,#0b1a34,#123d6a); color: #fff; padding: 2.5rem; border-radius: 1rem; }
+.home-hero { margin: 4rem auto; max-width: 960px; padding: 4rem; }
+.hero-panel h1 { font-size: clamp(2rem,5vw,3.5rem); font-weight: 700; }
+.hero-panel p:not(.eyebrow) { color: #d4e2f3; }
+.eyebrow { letter-spacing: .12em; font-size: .75rem; font-weight: 700; color: #42a5f5; }
+.filter-panel,.report-panel,.detail-panel { background: #fff; padding: 1.25rem; border: 1px solid #e3e9f1; border-radius: .75rem; }
+.report-panel h2 { font-size: 1.2rem; margin-bottom: 1rem; }
+.detail-panel { padding: clamp(1.5rem,4vw,3rem); }
+table thead th { color: #55627a; font-size: .85rem; }
+.btn-primary { background: #1468b3; border-color: #1468b3; }

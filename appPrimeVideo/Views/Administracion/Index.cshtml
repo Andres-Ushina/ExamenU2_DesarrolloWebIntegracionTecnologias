@@ -1,0 +1,7 @@
+@model IReadOnlyList<appPrimeVideo.Controllers.UsuarioRolViewModel>
+@{ ViewData["Title"] = "Administración de usuarios"; var roles = (string[])ViewBag.Roles; }
+<h1>Administrar usuarios</h1><p class="text-secondary">Asigna un único rol a cada cuenta registrada.</p>
+@if (TempData["Error"] is string error) { <div class="alert alert-danger">@error</div> }
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Correo</th><th>Roles actuales</th><th>Asignar rol</th><th></th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td>@item.Correo</td><td>@(string.IsNullOrEmpty(item.Roles) ? "Sin rol asignado" : item.Roles)</td><td><form asp-action="Asignar" method="post" class="d-flex gap-2"><input type="hidden" name="userId" value="@item.Id"/><select name="role" class="form-select" aria-label="Rol para @item.Correo">@foreach (var role in roles) { <option value="@role">@role</option> }</select><button class="btn btn-primary">Guardar</button></form></td><td></td></tr> }
+</tbody></table></div>
