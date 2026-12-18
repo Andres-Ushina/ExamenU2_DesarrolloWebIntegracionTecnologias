@@ -6,6 +6,8 @@ obj/
 node_modules/
 PrimeVideoApp.zip
 template_media/
+report_preview/
+tools/
 Informe_Tecnico_PrimeVideo.docx
 Informe_Tecnico_PrimeVideo.pdf
 appsettings.Local.json

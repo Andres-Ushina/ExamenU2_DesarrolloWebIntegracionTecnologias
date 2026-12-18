@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Ciudad de neón">
+  <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#14183f"/><stop offset="1" stop-color="#512c70"/></linearGradient></defs>
+  <rect width="400" height="600" fill="url(#g)"/><circle cx="314" cy="129" r="47" fill="#f284a5" opacity=".86"/>
+  <g fill="#111933"><path d="M0 326h74v274H0Zm84-92h78v366H84Zm88 63h78v303h-78Zm88-125h65v428h-65Zm76 116h64v312h-64Z"/></g>
+  <g stroke="#63e3e5" stroke-width="5"><path d="M20 365h32m-32 33h32m47-126h41m-41 34h41m-29 51h36m-36 34h36m59-65h40m-40 35h40m40-115h34m-34 35h34m-34 35h34m54 49h30m-30 35h30"/></g>
+  <path d="M0 555h400" stroke="#ff73ae" stroke-width="5"/>
+</svg>

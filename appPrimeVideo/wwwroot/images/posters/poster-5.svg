@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Horizonte oceánico">
+  <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffb17e"/><stop offset=".45" stop-color="#bd6681"/><stop offset=".46" stop-color="#315f8c"/><stop offset="1" stop-color="#102645"/></linearGradient></defs>
+  <rect width="400" height="600" fill="url(#g)"/><circle cx="200" cy="261" r="68" fill="#ffe1a1"/>
+  <path d="M0 383q48-38 100 0t100 0 100 0 100 0v70q-48-38-100 0t-100 0-100 0-100 0Z" fill="#56a3b4"/>
+  <path d="M0 475q48-38 100 0t100 0 100 0 100 0v125H0Z" fill="#142e50"/><path d="M45 554q74-24 148 0t162 0" fill="none" stroke="#f2c786" stroke-width="3" opacity=".8"/>
+</svg>

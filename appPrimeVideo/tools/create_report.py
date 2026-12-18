@@ -134,15 +134,14 @@ add_code("""foreach (var role in new[] { \"Administrador\", \"Consulta\" })
 para("Las páginas estándar de registro, inicio de sesión y administración de cuenta se sirven desde la interfaz oficial de Identity. En este entorno no se generaron copias locales de todas las páginas bajo Areas/Identity/Pages porque el scaffolder no pudo resolver el contexto con el SDK instalado.")
 
 heading("2.5. Autenticación multifactor", 2)
-para("La interfaz predeterminada de Identity incluye la administración de autenticación de dos factores en Mi cuenta > Autenticación de dos factores, con soporte para aplicaciones TOTP. Falta registrar y validar un autenticador en la instancia PostgreSQL de la evaluación para adjuntar evidencia de la prueba.")
+para("Mi cuenta > Autenticacion de dos factores de Identity permite vincular una app TOTP y validar codigos. Falta adjuntar evidencia de una prueba real.")
 
 heading("2.6. Migración Code First", 2)
 para("Favorito se incorpora al contexto ApplicationDbContext, separado del modelo comercial Database First. La migración IdentityAndFavorites incluye las tablas de Identity y Favoritos; Favoritos almacena Id, UsuarioId, ContenidoId y FechaRegistro.")
 add_code("""dotnet ef migrations add IdentityAndFavorites --context ApplicationDbContext
 dotnet ef database update --context ApplicationDbContext""")
 para("La migración está generada en Data/Migrations/Identity. Su aplicación está pendiente porque el usuario admin no tiene CREATE en el esquema public; también falta SELECT sobre las siete tablas comerciales.")
-add_code("""public sealed class Favorito
-{
+add_code("""public sealed class Favorito {
     public int Id { get; set; }
     public string UsuarioId { get; set; } = string.Empty;
     public int ContenidoId { get; set; }
@@ -151,8 +150,7 @@ add_code("""public sealed class Favorito
 
 heading("3. Conclusiones")
 para("Se implementaron la aplicación MVC, el contexto y las entidades Database First generadas desde PostgreSQL, el catálogo filtrable, los reportes LINQ, Identity con roles, la interfaz TOTP y la entidad Favorito con migración Code First. El proyecto compila en .NET 10.")
-heading("Limitaciones pendientes", 2)
-para("La migración aún no se ha reflejado en PostgreSQL: hacen falta permisos USAGE y CREATE sobre public para admin, además de SELECT sobre las tablas comerciales. No se generaron archivos locales de scaffolding para todas las páginas Identity; SMTP y Google no se implementaron. La plantilla original contenía capturas de otra versión y credenciales locales; se conservaron la portada y las evidencias del esquema, y se excluyeron esas capturas.")
+para("Limitaciones: la migracion requiere los permisos indicados en 2.6; no se generaron todas las paginas locales de Identity ni se implementaron SMTP o Google.")
 
 # Use a neutral institutional footer instead of the stale page count in the draft template.
 for section in doc.sections:

@@ -1,13 +1,66 @@
 @model IReadOnlyList<appPrimeVideo.Models.DatabaseFirst.Content>
-@{ ViewData["Title"] = "Catálogo"; }
-<section class="hero-panel mb-4"><p class="eyebrow">PRIME VIDEO · CATÁLOGO</p><h1>Historias para descubrir</h1><p>Explora películas y series del catálogo.</p></section>
+@{
+    ViewData["Title"] = "Catálogo";
+}
+
+<section class="catalog-hero mb-4">
+    <img class="catalog-hero-art" src="~/images/hero-cinema.svg" alt="" aria-hidden="true" />
+    <div class="catalog-hero-copy">
+        <p class="eyebrow">PRIME VIDEO · CATÁLOGO</p>
+        <h1>Historias para descubrir</h1>
+        <p>Explora películas y series del catálogo.</p>
+    </div>
+</section>
+
 <form method="get" class="filter-panel row g-2 mb-4">
-    <div class="col-md-7"><label for="q" class="form-label">Buscar título</label><input id="q" name="q" value="@ViewData["Query"]" class="form-control" placeholder="Ej.: The Grand Seduction" /></div>
-    <div class="col-md-3"><label for="tipo" class="form-label">Tipo de contenido</label><select id="tipo" name="tipo" class="form-select"><option value="">Todos</option><option value="MOVIE" selected="@(ViewData["Tipo"] as string == "MOVIE")">Película</option><option value="TV_SHOW" selected="@(ViewData["Tipo"] as string == "TV_SHOW")">Serie</option><option value="OTHER" selected="@(ViewData["Tipo"] as string == "OTHER")">Otro</option></select></div>
-    <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">Filtrar</button></div>
+    <div class="col-md-7">
+        <label for="q" class="form-label">Buscar título</label>
+        <input id="q" name="q" value="@ViewData["Query"]" class="form-control" placeholder="Ej.: The Grand Seduction" />
+    </div>
+    <div class="col-md-3">
+        <label for="tipo" class="form-label">Tipo de contenido</label>
+        <select id="tipo" name="tipo" class="form-select">
+            <option value="">Todos</option>
+            <option value="MOVIE" selected="@(ViewData["Tipo"] as string == "MOVIE")">Película</option>
+            <option value="TV_SHOW" selected="@(ViewData["Tipo"] as string == "TV_SHOW")">Serie</option>
+            <option value="OTHER" selected="@(ViewData["Tipo"] as string == "OTHER")">Otro</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary w-100">Filtrar</button>
+    </div>
 </form>
-<p class="text-secondary">Mostrando @Model.Count títulos de @ViewData["Total"] registros.</p>
-<div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Título</th><th>Tipo</th><th>Año</th><th>Clasificación</th><th></th></tr></thead><tbody>
-@foreach (var item in Model) { <tr><td class="fw-semibold">@item.Title</td><td>@(item.ContentType == "MOVIE" ? "Película" : item.ContentType == "TV_SHOW" ? "Serie" : "Otro")</td><td>@(item.ReleaseYear?.ToString() ?? "—")</td><td>@(item.Rating ?? "Sin clasificación")</td><td><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@item.Id">Detalles</a></td></tr> }
-@if (Model.Count == 0) { <tr><td colspan="5" class="text-center py-4">No hay coincidencias.</td></tr> }
-</tbody></table></div>
+
+<div class="d-flex justify-content-between align-items-end mb-3">
+    <h2 class="section-title mb-0">Películas y series</h2>
+    <span class="text-secondary small">@Model.Count resultados · @ViewData["Total"] en el catálogo</span>
+</div>
+
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
+    @foreach (var item in Model)
+    {
+        var poster = (item.Id % 8) + 1;
+        <div class="col">
+            <article class="content-card h-100">
+                <a class="poster-link" asp-action="Details" asp-route-id="@item.Id" aria-label="Ver detalles de @item.Title">
+                    <div class="poster-frame">
+                        <img class="poster-image" src="~/images/posters/poster-@poster.svg" asp-append-version="true"
+                             alt="Ilustración de portada para @item.Title" loading="lazy" />
+                        <span class="poster-type">@(item.ContentType == "MOVIE" ? "PELÍCULA" : item.ContentType == "TV_SHOW" ? "SERIE" : "OTRO")</span>
+                        <span class="poster-caption">@item.Title</span>
+                    </div>
+                </a>
+                <div class="content-card-info">
+                    <h3>@item.Title</h3>
+                    <p>@(item.ReleaseYear?.ToString() ?? "Año no disponible") <span>·</span> @(item.Rating ?? "Sin clasificación")</p>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="small-link">Ver detalles <span aria-hidden="true">›</span></a>
+                </div>
+            </article>
+        </div>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state"><h2>No hay coincidencias</h2><p>Prueba otro título o tipo de contenido.</p></div>
+}

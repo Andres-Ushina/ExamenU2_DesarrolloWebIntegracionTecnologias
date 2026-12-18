@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Atardecer sobre montañas">
+  <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fa9768"/><stop offset=".55" stop-color="#8f4772"/><stop offset="1" stop-color="#251e4d"/></linearGradient></defs>
+  <rect width="400" height="600" fill="url(#g)"/><circle cx="203" cy="235" r="88" fill="#ffd38b" opacity=".9"/>
+  <path d="m0 390 91-111 61 73 103-163 145 195v216H0Z" fill="#59436f"/><path d="m0 450 105-79 75 49 92-78 128 96v162H0Z" fill="#28264d"/>
+  <path d="M0 522q100-22 200 0t200 0v78H0Z" fill="#171b3a"/><path d="M40 480h320" stroke="#ffcc88" stroke-width="3" opacity=".7"/>
+</svg>

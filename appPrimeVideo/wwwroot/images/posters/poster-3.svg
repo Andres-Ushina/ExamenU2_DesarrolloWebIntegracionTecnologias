@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Viaje entre planetas">
+  <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#161344"/><stop offset="1" stop-color="#382273"/></linearGradient></defs>
+  <rect width="400" height="600" fill="url(#g)"/><circle cx="286" cy="188" r="91" fill="#e98c72"/><path d="M198 190a88 88 0 0 0 169 32c-48 29-119 17-169-32Z" fill="#ad4e68"/>
+  <ellipse cx="160" cy="360" rx="130" ry="39" fill="none" stroke="#70d9db" stroke-width="8" transform="rotate(-22 160 360)"/><circle cx="160" cy="360" r="53" fill="#39aebd"/>
+  <g fill="#fff"><circle cx="57" cy="120" r="3"/><circle cx="180" cy="87" r="2"/><circle cx="352" cy="330" r="3"/><circle cx="84" cy="474" r="2"/><circle cx="307" cy="490" r="2"/></g>
+</svg>

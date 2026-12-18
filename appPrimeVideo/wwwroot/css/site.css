@@ -49,3 +49,47 @@ body { background: #f4f7fb; color: #172033; }
 .detail-panel { padding: clamp(1.5rem,4vw,3rem); }
 table thead th { color: #55627a; font-size: .85rem; }
 .btn-primary { background: #1468b3; border-color: #1468b3; }
+
+body { background: #07111f; color: #f4f7fb; }
+.navbar { background: #0c1a2d; border-color: #22334a !important; }
+.navbar .nav-link, .navbar .navbar-brand { color: #e9f1fa !important; }
+.navbar .nav-link:hover { color: #58b8ff !important; }
+.footer { color: #91a2b9 !important; }
+.catalog-hero, .home-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 250px; border-radius: 1rem; background: #112542; display: flex; align-items: center; padding: clamp(1.5rem,5vw,3.5rem); }
+.catalog-hero-art, .home-hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.catalog-hero::after, .home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,rgba(5,13,26,.96),rgba(5,13,26,.72) 46%,rgba(5,13,26,.08)); }
+.catalog-hero-copy, .home-hero-copy { max-width: 600px; }
+.catalog-hero h1, .home-hero h1 { font-size: clamp(2rem,5vw,3.4rem); font-weight: 750; letter-spacing: -.035em; }
+.catalog-hero p:not(.eyebrow), .home-hero p:not(.eyebrow) { color: #d2dfef; }
+.filter-panel { background: #101e31; border-color: #263750; color: #eef4fb; }
+.form-control, .form-select { background-color: #091626; border-color: #364962; color: #f3f6fb; }
+.form-control::placeholder { color: #8b9ab0; }
+.form-control:focus, .form-select:focus { background-color: #091626; color: #fff; }
+.section-title { font-size: 1.35rem; font-weight: 700; }
+.content-card { overflow: hidden; border: 1px solid #1e3048; border-radius: .7rem; background: #0d1b2d; transition: transform .2s ease,border-color .2s ease; }
+.content-card:hover { transform: translateY(-4px); border-color: #4b9bd8; }
+.poster-link { display: block; color: inherit; text-decoration: none; }
+.poster-frame { position: relative; overflow: hidden; aspect-ratio: 2/3; background: #1c2d44; }
+.poster-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.content-card:hover .poster-image { transform: scale(1.04); }
+.poster-frame::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent,rgba(4,10,20,.88)); pointer-events: none; }
+.poster-type { position: absolute; top: .65rem; left: .65rem; z-index: 1; padding: .25rem .45rem; border-radius: .25rem; background: rgba(5,13,25,.74); color: #dcecff; font-size: .62rem; font-weight: 700; letter-spacing: .09em; }
+.poster-caption { position: absolute; z-index: 1; right: .7rem; bottom: .75rem; left: .7rem; color: #fff; font-size: 1.05rem; line-height: 1.2; font-weight: 700; text-shadow: 0 2px 8px #000; }
+.content-card-info { padding: .8rem .85rem .9rem; }
+.content-card-info h3 { font-size: .95rem; line-height: 1.3; min-height: 2.45em; margin: 0 0 .35rem; }
+.content-card-info p { color: #9eafc4; font-size: .78rem; margin-bottom: .55rem; }
+.content-card-info p span { padding: 0 .2rem; }
+.small-link { color: #65bcff; font-size: .8rem; text-decoration: none; }
+.small-link:hover { color: #b2e0ff; }
+.empty-state { padding: 3rem 1rem; text-align: center; color: #b7c5d8; }
+.detail-panel { background: #101e31; border-color: #263750; color: #e8eef6; }
+.detail-layout { display: grid; grid-template-columns: minmax(190px, 290px) minmax(0,1fr); gap: clamp(1.5rem,4vw,3rem); align-items: start; }
+.detail-poster-frame { overflow: hidden; border-radius: .6rem; box-shadow: 0 18px 45px rgba(0,0,0,.32); }
+.detail-poster-frame img { display: block; width: 100%; aspect-ratio: 2/3; object-fit: cover; }
+.detail-copy h1 { font-size: clamp(2rem,4vw,3rem); font-weight: 750; }
+.detail-description { color: #c7d2df; line-height: 1.75; }
+.detail-metadata { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: .65rem 1rem; margin-top: 1.5rem; }
+.detail-metadata dt { color: #8fa2ba; font-weight: 600; }
+.detail-metadata dd { margin: 0; }
+.back-link { color: #75c6ff; }
+@media (max-width: 575.98px) { .detail-layout { grid-template-columns: 1fr; } .detail-poster-frame { max-width: 260px; } .catalog-hero { min-height: 220px; } }

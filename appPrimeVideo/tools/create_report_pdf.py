@@ -101,12 +101,11 @@ code("""foreach (var role in new[] { \"Administrador\", \"Consulta\" })
 body("Las páginas estándar de registro, inicio de sesión y cuenta se sirven con la interfaz oficial integrada de Identity. El scaffolder no pudo generar copias locales dentro de Areas/Identity/Pages con el SDK .NET 11 preview instalado.")
 
 heading("2.5. Autenticación multifactor",2)
-body("La interfaz de Identity dispone de Mi cuenta > Autenticación de dos factores y soporte para aplicaciones autenticadoras TOTP. Falta validar el segundo factor en una cuenta de la base de evaluación y adjuntar esa evidencia.")
+body("Mi cuenta > Autenticacion de dos factores de Identity permite vincular una app TOTP y validar codigos. Falta adjuntar evidencia de una prueba real.")
 
 heading("2.6. Migración Code First",2)
 body("La entidad Favorito se agrega al contexto ApplicationDbContext, separado de Database First. Incluye identificador, usuario, contenido y fecha de registro.")
-code("""public sealed class Favorito
-{
+code("""public sealed class Favorito {
     public int Id { get; set; }
     public string UsuarioId { get; set; } = string.Empty;
     public int ContenidoId { get; set; }
@@ -118,7 +117,7 @@ body("La migración IdentityAndFavorites se generó en Data/Migrations/Identity.
 
 heading("3. Conclusiones")
 body("Se implementaron MVC en .NET 10, el contexto y entidades Database First generados desde PostgreSQL, el catálogo filtrable, reportes LINQ, Identity con roles, soporte TOTP y la entidad Favorito con su migración. El proyecto compila en configuración Release.")
-body("Pendiente: conceder a admin USAGE y CREATE en public y SELECT en las siete tablas para aplicar y probar la migración. No se generaron copias locales de todas las páginas Identity; SMTP y Google no se implementaron.")
+body("<b>Limitaciones:</b> la migracion requiere los permisos indicados en 2.6; no se generaron todas las paginas locales de Identity ni se implementaron SMTP o Google.")
 
 def page(canvas, doc):
     canvas.saveState()

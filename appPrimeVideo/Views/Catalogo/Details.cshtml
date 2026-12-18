@@ -1,9 +1,31 @@
 @model appPrimeVideo.Models.DatabaseFirst.Content
-@{ ViewData["Title"] = Model.Title; }
-<a asp-action="Index" class="btn btn-link px-0">← Volver al catálogo</a>
-<article class="detail-panel"><p class="eyebrow">@(Model.ContentType == "MOVIE" ? "PELÍCULA" : Model.ContentType == "TV_SHOW" ? "SERIE" : "CONTENIDO")</p><h1>@Model.Title</h1>
-<p class="lead">@(Model.ReleaseYear?.ToString() ?? "Año desconocido") <span class="badge text-bg-secondary">@(Model.Rating ?? "Sin clasificación")</span></p>
-<p>@(Model.Description ?? "Sin descripción disponible.")</p>
-<form asp-controller="Favoritos" asp-action="Agregar" method="post" class="mb-4"><input type="hidden" name="contenidoId" value="@Model.Id"/><button class="btn btn-outline-primary">＋ Agregar a mi lista</button></form>
-<dl class="row"><dt class="col-sm-3">Duración</dt><dd class="col-sm-9">@(Model.DurationText ?? "No disponible")</dd><dt class="col-sm-3">Géneros</dt><dd class="col-sm-9">@(string.Join(", ", Model.Genres.Select(x => x.Name)) is { Length: > 0 } g ? g : "No especificados")</dd><dt class="col-sm-3">Países</dt><dd class="col-sm-9">@(string.Join(", ", Model.Countries.Select(x => x.Name)) is { Length: > 0 } p ? p : "No especificados")</dd><dt class="col-sm-3">Dirección</dt><dd class="col-sm-9">@(string.Join(", ", Model.ContentPeople.Where(x => x.Role == "DIRECTOR").OrderBy(x => x.CreditOrder).Select(x => x.Person.Name)) is { Length: > 0 } d ? d : "No especificada")</dd></dl>
+@{
+    ViewData["Title"] = Model.Title;
+    var poster = (Model.Id % 8) + 1;
+}
+
+<a asp-action="Index" class="btn btn-link px-0 back-link">← Volver al catálogo</a>
+<article class="detail-panel detail-layout">
+    <div class="detail-poster-frame">
+        <img src="~/images/posters/poster-@poster.svg" asp-append-version="true"
+             alt="Ilustración de portada para @Model.Title" />
+    </div>
+    <div class="detail-copy">
+        <p class="eyebrow">@(Model.ContentType == "MOVIE" ? "PELÍCULA" : Model.ContentType == "TV_SHOW" ? "SERIE" : "CONTENIDO")</p>
+        <h1>@Model.Title</h1>
+        <p class="lead">@(Model.ReleaseYear?.ToString() ?? "Año desconocido")
+            <span class="badge text-bg-secondary">@(Model.Rating ?? "Sin clasificación")</span>
+        </p>
+        <p class="detail-description">@(Model.Description ?? "Sin descripción disponible.")</p>
+        <form asp-controller="Favoritos" asp-action="Agregar" method="post" class="my-4">
+            <input type="hidden" name="contenidoId" value="@Model.Id" />
+            <button class="btn btn-primary">＋ Agregar a mi lista</button>
+        </form>
+        <dl class="detail-metadata">
+            <dt>Duración</dt><dd>@(Model.DurationText ?? "No disponible")</dd>
+            <dt>Géneros</dt><dd>@(string.Join(", ", Model.Genres.Select(x => x.Name)) is { Length: > 0 } genres ? genres : "No especificados")</dd>
+            <dt>Países</dt><dd>@(string.Join(", ", Model.Countries.Select(x => x.Name)) is { Length: > 0 } countries ? countries : "No especificados")</dd>
+            <dt>Dirección</dt><dd>@(string.Join(", ", Model.ContentPeople.Where(x => x.Role == "DIRECTOR").OrderBy(x => x.CreditOrder).Select(x => x.Person.Name)) is { Length: > 0 } directors ? directors : "No especificada")</dd>
+        </dl>
+    </div>
 </article>

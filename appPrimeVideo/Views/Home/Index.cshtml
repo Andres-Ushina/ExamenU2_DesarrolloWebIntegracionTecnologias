@@ -1,2 +1,13 @@
-@{ ViewData["Title"] = "Inicio"; }
-<section class="hero-panel home-hero"><p class="eyebrow">PRIME VIDEO</p><h1>Tu próxima historia empieza aquí.</h1><p>Un catálogo audiovisual con películas y series para explorar.</p><a asp-controller="Catalogo" asp-action="Index" class="btn btn-primary btn-lg">Explorar catálogo</a></section>
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="home-hero">
+    <img class="home-hero-art" src="~/images/hero-cinema.svg" asp-append-version="true" alt="" aria-hidden="true" />
+    <div class="home-hero-copy">
+        <p class="eyebrow">PRIME VIDEO</p>
+        <h1>Tu próxima historia empieza aquí.</h1>
+        <p>Películas y series para descubrir en un solo lugar.</p>
+        <a asp-controller="Catalogo" asp-action="Index" class="btn btn-primary btn-lg">Explorar catálogo</a>
+    </div>
+</section>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Noche cinematográfica">
+  <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#102c54"/><stop offset="1" stop-color="#070c20"/></linearGradient></defs>
+  <rect width="400" height="600" fill="url(#g)"/><circle cx="286" cy="143" r="70" fill="#e9e4c8" opacity=".9"/>
+  <path d="M0 390 80 286l62 78 84-135 174 188v183H0Z" fill="#203d61"/><path d="m0 453 115-89 92 87 82-69 111 82v136H0Z" fill="#101c37"/>
+  <g fill="#f9ca73"><circle cx="65" cy="166" r="3"/><circle cx="134" cy="106" r="2"/><circle cx="205" cy="197" r="3"/><circle cx="348" cy="265" r="2"/><circle cx="52" cy="262" r="2"/></g>
+  <path d="M34 512h332" stroke="#f0b45a" stroke-width="2" opacity=".8"/>
+</svg>

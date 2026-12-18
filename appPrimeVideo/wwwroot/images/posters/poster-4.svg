@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Bosque misterioso">
+  <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#517f7a"/><stop offset=".5" stop-color="#183d4a"/><stop offset="1" stop-color="#101b33"/></linearGradient></defs>
+  <rect width="400" height="600" fill="url(#g)"/><circle cx="200" cy="254" r="97" fill="#f2d891" opacity=".72"/>
+  <g fill="#102d37"><path d="M26 510 75 145l50 365Zm67 35 69-453 70 453Zm174-15 48-376 49 376Z"/><path d="M0 490h400v110H0Z"/></g>
+  <path d="M190 600V392q12-54 25 0v208" fill="#d69a5c"/><circle cx="200" cy="369" r="18" fill="#f7df9a"/>
+</svg>

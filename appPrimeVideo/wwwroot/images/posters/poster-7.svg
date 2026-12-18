@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Escenario iluminado">
+  <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#321c54"/><stop offset="1" stop-color="#10162f"/></linearGradient></defs>
+  <rect width="400" height="600" fill="url(#g)"/><path d="M30 0h82l119 398h-81Zm340 0h-82L169 398h81Z" fill="#ffcf79" opacity=".18"/>
+  <ellipse cx="200" cy="463" rx="157" ry="57" fill="#bf536c"/><path d="M38 475q162 84 324 0v125H38Z" fill="#7e2e57"/>
+  <g fill="#f2b75f"><circle cx="200" cy="355" r="33"/><path d="M179 389h42l35 126h-111Z"/><path d="m116 466 74-20-8 21-66 25Zm100-22 68 19-5 24-72-22Z"/></g>
+  <path d="M0 553h400" stroke="#ffc76e" stroke-width="4" opacity=".8"/>
+</svg>
